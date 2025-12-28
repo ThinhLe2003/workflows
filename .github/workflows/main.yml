@@ -1,0 +1,37 @@
+name: Demo CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+    - name: 1. Lay code ve (Checkout)
+      uses: actions/checkout@v3
+
+    - name: 2. Cai dat moi truong (Setup Environment)
+      run: echo "Dang cai dat Node.js/Net Core..."
+
+    - name: 3. Build Project
+      run: |
+        echo "Dang bien dich ma nguon..."
+        # Day la cho chung ta gia lap Build thanh cong
+        echo "Build Success!"
+
+    - name: 4. Chay Unit Test
+      run: |
+        echo "Dang chay kiem thu tu dong..."
+        # Gia lap test pass
+        echo "All tests passed!"
+
+  deploy:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    steps:
+    - name: 5. Dong goi & Deploy (CD)
+      run: |
+        echo "Dang dong goi Docker Image..."
+        echo "Dang day len Server..."
+        echo "DEPLOY THANH CONG! Website da cap nhat."
